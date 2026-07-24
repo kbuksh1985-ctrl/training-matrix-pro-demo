@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training Matrix Pro — Live Demo (read-only)</title>
+  <meta name="description" content="Offline Safety Training Matrix &amp; Competency Tracker — ISO 45001:2018 Cl 7.2 / OSHA training standards.">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-icon" id="brandIcon">&#127891;</div>
+      <div class="sidebar-brand-text">
+        <h1>Training Matrix <span>Pro</span></h1>
+        <p>Competency Tracker &middot; v1.0</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebar-nav">
+      <div class="nav-section-title">Overview</div>
+      <button class="nav-item" data-view="dashboard"><span class="nav-icon">&#128202;</span><span class="nav-label">Dashboard</span></button>
+      <button class="nav-item" data-view="aiinsights"><span class="nav-icon">&#10024;</span><span class="nav-label">AI Competency Insights</span></button>
+
+      <div class="nav-section-title">The Matrix</div>
+      <button class="nav-item" data-view="matrix"><span class="nav-icon">&#129513;</span><span class="nav-label">Training Matrix</span></button>
+      <button class="nav-item" data-view="gaps"><span class="nav-icon">&#128269;</span><span class="nav-label">Gap Analysis</span></button>
+      <button class="nav-item" data-view="expiry"><span class="nav-icon">&#9203;</span><span class="nav-label">Expiry &amp; Refreshers</span></button>
+
+      <div class="nav-section-title">People &amp; Roles</div>
+      <button class="nav-item" data-view="people"><span class="nav-icon">&#128100;</span><span class="nav-label">People / Roster</span></button>
+      <button class="nav-item" data-view="roles"><span class="nav-icon">&#128188;</span><span class="nav-label">Job Roles &amp; TNA</span></button>
+      <button class="nav-item" data-view="licenses"><span class="nav-icon">&#127183;</span><span class="nav-label">Licences &amp; Certs</span></button>
+      <button class="nav-item" data-view="coverage"><span class="nav-icon">&#128657;</span><span class="nav-label">Emergency Coverage</span></button>
+      <button class="nav-item" data-view="contractors"><span class="nav-icon">&#128119;</span><span class="nav-label">Contractors &amp; Visitors</span></button>
+
+      <div class="nav-section-title">Training</div>
+      <button class="nav-item" data-view="courses"><span class="nav-icon">&#128218;</span><span class="nav-label">Course Library</span></button>
+      <button class="nav-item" data-view="records"><span class="nav-icon">&#128221;</span><span class="nav-label">Training Records</span></button>
+      <button class="nav-item" data-view="sessions"><span class="nav-icon">&#128197;</span><span class="nav-label">Training Planner</span></button>
+      <button class="nav-item" data-view="induction"><span class="nav-icon">&#128694;</span><span class="nav-label">Induction Tracker</span></button>
+
+      <div class="nav-section-title">Competency</div>
+      <button class="nav-item" data-view="assessments"><span class="nav-icon">&#9989;</span><span class="nav-label">Competency Assessments</span></button>
+      <button class="nav-item" data-view="evaluations"><span class="nav-icon">&#128200;</span><span class="nav-label">Effectiveness Evaluation</span></button>
+      <button class="nav-item" data-view="trainers"><span class="nav-icon">&#127979;</span><span class="nav-label">Trainers &amp; Providers</span></button>
+
+      <div class="nav-section-title">Governance</div>
+      <button class="nav-item" data-view="actions"><span class="nav-icon">&#9888;</span><span class="nav-label">Actions</span></button>
+      <button class="nav-item" data-view="reports"><span class="nav-icon">&#128229;</span><span class="nav-label">Reports &amp; Exports</span></button>
+      <button class="nav-item" data-view="audit"><span class="nav-icon">&#128220;</span><span class="nav-label">Audit Log</span></button>
+
+      <div class="nav-section-title">System</div>
+      <button class="nav-item" data-view="masterdata"><span class="nav-icon">&#128451;</span><span class="nav-label">Master Data</span></button>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">&#9881;</span><span class="nav-label">Settings</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-foot-meta">
+        Training Matrix Pro v1.0<br>
+        ISO 45001:2018 Cl 7.2 / OSHA<br>
+        Offline &middot; HSEDocsProStudio
+      </div>
+    </div>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <!-- ===================== MAIN ===================== -->
+  <div id="main-content">
+    <header id="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-outline btn-sm menu-toggle" id="menuToggle" style="padding:5px 9px">&#9776;</button>
+        <div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <div class="topbar-title" id="topbarProjectName">Training Matrix Pro</div>
+            <button class="btn-icon" id="projSettingsGear" title="Project Settings" style="margin-left:2px">&#9881;</button>
+          </div>
+          <div class="topbar-sub"><span class="live-dot"></span>Live &middot; Auto-save &middot; ISO 45001 Cl 7.2 / OSHA &middot; Offline</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-outline btn-sm" id="tbBackup" title="JSON backup">&#8595; Backup</button>
+        <button class="btn btn-outline btn-sm" id="tbImport" title="Import backup">&#8593; Import</button>
+        <button class="btn btn-outline btn-sm" id="tbDeck" title="Executive PPTX">&#128202; PPTX</button>
+        <button class="btn btn-primary btn-sm" id="tbPdf" title="Preview / Save as PDF">&#128196; Export PDF</button>
+        <button class="btn btn-outline btn-sm" id="themeToggle" title="Toggle theme" style="font-size:15px;padding:4px 9px">&#9681;</button>
+      </div>
+    </header>
+
+    <div id="filter-bar"></div>
+
+    <div id="view-area">
+      <main id="viewContainer" class="view-panel view-panel-active"></main>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="globalImportFile" accept="application/json,.json" style="display:none">
+
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="app.min.js"></script>
+</body>
+</html>
